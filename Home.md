@@ -85,10 +85,19 @@ Please add the below permission in your app project manifest.xml. if they are no
   <!-- Optional : -->
   <uses-permission android:name="android.permission.READ_PHONE_STATE" />
 ```
+
+Below are the Screenshot for the reference
+
+Screenshot[3]
+
 <img width="1000" alt="Screenshot 2022-06-08 at 2 47 52 PM" src="https://user-images.githubusercontent.com/16884982/172580625-ca43dd96-15bf-4240-a539-2b594463101a.png">
 
 
 ## <a id="qs-getting-gaid"></a> Getting Google Advertising ID
+
+Trackier SDK need the advertising id from the application. 
+
+For achieving this, you need to add some line of code in the build.gradle and also in Manifest.xml for read the Advertising id from the application which is mentioned below
 
 - Add the google advertising id dependency in your app **build.gradle**
 
@@ -98,6 +107,13 @@ dependencies {
   implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
 }
 ```
+Below are the Screenshot for the reference
+
+ScreenShot[4]
+
+<img width="1000" alt="Screenshot 2022-06-08 at 3 39 19 PM" src="https://user-images.githubusercontent.com/16884982/172591377-241c4847-104e-4e11-b1a7-5d8cbb632056.png">
+
+
 - Update your Android Manifest file by adding the following permission. This is required if your app is targeting devices with android version 12+
 
 ```xml
@@ -110,6 +126,12 @@ dependencies {
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
 ```
+Below are the screenshot of application tag in manifest.xml for the reference
+
+Screenshot[5]
+
+<img width="1000" alt="Screenshot 2022-06-08 at 4 16 40 PM" src="https://user-images.githubusercontent.com/16884982/172598171-2f16460b-9376-40ad-b13d-6be226754aa9.png">
+
 
 ## <a id="qs-implement-trackier-sdk"></a>Implement and initialize the SDK
 
