@@ -24,7 +24,7 @@
 * [Track Uninstall](#qs-track-uninstall)
 * [Proguard Settings](#qs-progaurd-trackier-sdk)
 
-## <a id="qs-add-trackier-sdk"></a>Add Trackier SDK to your app
+## <a id="qs-add-trackier-sdk"></a>Integrate Trackier SDK to your app
 
 ### <a id="qs-add-sdk-gradle"></a>Add the SDK using Gradle
 <p>Add the code below to Module level app build.gradle before dependencies</p>
@@ -133,11 +133,11 @@ Screenshot[5]
 <img width="1000" alt="Screenshot 2022-06-08 at 4 16 40 PM" src="https://user-images.githubusercontent.com/16884982/172598171-2f16460b-9376-40ad-b13d-6be226754aa9.png">
 
 
-## <a id="qs-implement-trackier-sdk"></a>Implement and initialize the SDK
+## <a id="qs-implement-trackier-sdk"></a>Integrate and Initialize the Trackier SDK
 
 ### <a id="qs-retrieve-dev-key"></a>Retrieve your dev key
 
-For initialising the Trackier SDk. First, We need to generate the development key from the Trackier MMP panel.
+For initialising the Trackier SDk. First, We need to generate the Sdk key from the Trackier MMP panel.
 
 Following below are the steps to retrieve the development key:-
 
@@ -145,98 +145,108 @@ Following below are the steps to retrieve the development key:-
 -
 -
 
-After follow all steps, Your development key look like the below screenshot
+After follow all steps, Your SDK key look like the below screenshot
 
 Screenshot[6]
 
-<img width="1210" alt="Screenshot 2021-08-03 at 3 13 00 PM" src="https://user-images.githubusercontent.com/34488320/127995061-b9cd8899-7236-441c-b594-3ce83aa54c0b.png">
+<img width="1000" alt="Screenshot 2021-08-03 at 3 13 00 PM" src="https://user-images.githubusercontent.com/34488320/127995061-b9cd8899-7236-441c-b594-3ce83aa54c0b.png">
 
-### <a id="qs-initialize-trackier-sdk"></a>Initialize the SDK
+### <a id="qs-initialize-trackier-sdk"></a>Integrate the Trackier SDK in the Native Application
 
 <p>We recommend initializing the SDK inside the app’s global application class. This allows the SDK to
 initialize in all scenarios, including deep linking.
-The steps listed below take place inside the app’s global application class.
-</p>
 
-Inside the app’s global class, import the following libraries
+For initializing the sdk in your app project. Add the initialize function code in the global application class. 
 
----
+If your project app does not have application class in your project. Follow the below steps
+
+- Create a new class that extends the `Application`
+- Open the `AndroidManifest.xml` file of your project app and find the `<application>` elements
+- Add the attribute `android:name` and set it to the name of your new application class.
+
+In our Trackier example app, we use `Application` class named as `MainApplication`.
+
+We configured the manifest file as like mentioned in below:-
+
+```  
+  <application
+        android:name=".MainApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Exampleappjava">
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+``` 
+
+After following the above steps, you need to add the following code in the `onCreate()` method.
+
+
   #### Java
-___
+
 ```java 
-  //Copy the below code and paste into your MainApplication.java class
-  import com.trackier.sdk.TrackierEvent;
-  import com.trackier.sdk.TrackierSDK;
-  import com.trackier.sdk.TrackierSDKConfig;
-```
 
----
-  #### Kotlin
-___
-```kotlin 
-  //Copy the below code and paste into your MainApplication.kt class
-  import com.trackier.sdk.TrackierEvent
-  import com.trackier.sdk.TrackierSDK
-  import com.trackier.sdk.TrackierSDKConfig
-```
+import com.trackier.sdk.TrackierSDK;
+import com.trackier.sdk.TrackierSDKConfig;
 
-Inside the global class, assign your dev key to a variable, preferably name TR_DEV_KEY.
+public class MainApplication extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        final String TR_DEV_KEY  = "XXXXXXX-XXXX-XXXX-80e3-5938fadff"; //Please pass your Development key here.
+
+        /*While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
+         * In First argument, you need to pass context of the application
+         * In second argument, you need to pass the Trackier SDK api key
+         * In third argument, you need to pass the environment which can be either "development", "production" or "testing". */
+        TrackierSDKConfig sdkConfig = new TrackierSDKConfig(this, TR_DEV_KEY,"development");
+        TrackierSDK.initialize(sdkConfig);
+    }
+
+}
+  
+```
+Screenshot for the above initializing code:-
+
+Screenshot[7]
+
+<img width="1000" alt="Screenshot 2022-06-09 at 1 04 05 AM" src="https://user-images.githubusercontent.com/16884982/172702379-45d55946-bb5f-491d-a0c2-277000a3b7c4.png">
+
 <p>
 Important: it is crucial to use the correct dev key when initializing the SDK. Using the wrong dev key or an
 incorrect dev key impact all traffic sent from the SDK and cause attribution and reporting issues.
 </p>
 
----
-  #### Java
-___
-```java 
-  private static final String TR_DEV_KEY  = "xxxx-xx-4505-bc8b-xx"; //Please place your app key here
-```
-
----
   #### Kotlin
-___
+
 ```kotlin 
-  const val TR_DEV_KEY = "xxxx-xx-4505-bc8b-xx" //Please place your app key here
-```
-
-Inside the global class, after call to super.create(), initialize SDK
-
----
-  #### Java
-___
-```java 
-  /*While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
-        * In First argument, you need to pass context of the application 
-        * In second argument, you need to pass the Trackier SDK api key 
-        * In third argument, you need to pass the environment which can be either "development", "production" or "testing". */
-
-  TrackierSDKConfig  sdkConfig = new TrackierSDKConfig(this, TR_DEV_KEY, "production");
-  TrackierSDK.initialize(sdkConfig);
-
-```
-
----
-  #### Kotlin
-___
-```kotlin 
-  /*While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
-        * In First argument, you need to pass context of the application.
-        * In second argument, you need to pass the Trackier SDK api key. 
-        * In third argument, you need to pass the environment which can be either "development", "production" or "testing". */
-
-  val sdkConfig = TrackierSDKConfig(this, TR_DEV_KEY, "production")
-  TrackierSDK.initialize(sdkConfig)
-```
-
-<img width="1745" alt="Screenshot 2021-07-29 at 6 30 20 PM" src="https://user-images.githubusercontent.com/34488320/127853995-b6daf9b4-2785-4b0e-890a-55c6492d9182.png">
-
-### Note
- Don’t forgot to register the global application class inside Manifest. You can register your global class in Manifest like this, suppose the name of global class is Trackier Application:
  
-```java 
-  android:name = "APP_PACKAGE_NAME.TrackierApplication"
+
 ```
+
+<p>
+Important: it is crucial to use the correct dev key when initializing the SDK. Using the wrong dev key or an
+incorrect dev key impact all traffic sent from the SDK and cause attribution and reporting issues.
+</p>
+
+
+
 ## <a id="qs-assosoiate-user-info"></a>Assosiate User Info during initialization of sdk
 
 To assosiate Customer Id , Customer Email and Customer additional params during initializing sdk 
