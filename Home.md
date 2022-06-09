@@ -236,7 +236,29 @@ incorrect dev key impact all traffic sent from the SDK and cause attribution and
   #### Kotlin
 
 ```kotlin 
+
+import android.app.Application
+import com.trackier.sdk.TrackierSDK
+import com.trackier.sdk.TrackierSDKConfig
+
+class MainApplication : Application() {
+
+
+    override fun onCreate() {
+        super.onCreate()
+
+        val TR_DEV_KEY: String = "xxxx-xx-4505-bc8b-xx" //Please pass your Development key here.
+
+        /*While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
+            * In First argument, you need to pass context of the application
+            * In second argument, you need to pass the Trackier SDK api key
+            * In third argument, you need to pass the environment which can be either "development", "production" or "testing". */
+        val sdkConfig = TrackierSDKConfig(this, TR_DEV_KEY, "development")
+        TrackierSDK.initialize(sdkConfig)
+    }
+}
  
+
 
 ```
 
