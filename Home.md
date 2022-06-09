@@ -235,6 +235,48 @@ incorrect dev key impact all traffic sent from the SDK and cause attribution and
 
   #### Kotlin
 
+<p>We recommend initializing the SDK inside the app’s global application class. This allows the SDK to
+initialize in all scenarios, including deep linking.
+
+For initializing the sdk in your app project. Add the initialize function code in the global application class. 
+
+If your project app does not have application class in your project. Follow the below steps
+
+- Create a new class that extends the `Application`
+- Open the `AndroidManifest.xml` file of your project app and find the `<application>` elements
+- Add the attribute `android:name` and set it to the name of your new application class.
+
+In our Trackier example app, we use `Application` class named as `MainApplication`.
+
+We configured the manifest file as like mentioned in below:-
+
+```  
+  <application
+        android:name=".MainApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Exampleappkotlin">
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+``` 
+
+After following the above steps, you need to add the following code in the `onCreate()` method.
+
 ```kotlin 
 
 import android.app.Application
